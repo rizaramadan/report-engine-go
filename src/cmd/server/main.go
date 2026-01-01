@@ -57,7 +57,7 @@ func main() {
 	// Initialize services
 	pdfService := service.NewPDFService(cfg.ChromeURL, tracer)
 
-	s3Service, err := service.NewS3Service(cfg.AWSRegion, cfg.S3Bucket, cfg.S3AccessKey, cfg.S3SecretKey, tracer)
+	s3Service, err := service.NewS3Service(cfg.AWSRegion, cfg.S3Bucket, cfg.S3AccessKey, cfg.S3SecretKey, cfg.S3Endpoint, tracer)
 	if err != nil {
 		slog.Error("Failed to initialize S3 service", slog.String("error", err.Error()))
 		os.Exit(1)

@@ -17,6 +17,7 @@ type Config struct {
 	S3Bucket    string
 	S3AccessKey string
 	S3SecretKey string
+	S3Endpoint  string // Optional: for LocalStack or custom S3 endpoints
 
 	// Tracing settings
 	JaegerEndpoint string
@@ -30,6 +31,7 @@ func LoadConfig() (*Config, error) {
 		S3Bucket:       getEnv("S3_BUCKET", "report-engine-storage"),
 		S3AccessKey:    getEnv("AWS_S3_ACCESS_KEY", ""),
 		S3SecretKey:    getEnv("AWS_S3_KEY_SECRET", ""),
+		S3Endpoint:     getEnv("S3_ENDPOINT", ""), // Empty for AWS, set for LocalStack
 		JaegerEndpoint: getEnv("JAEGER_ENDPOINT", "http://localhost:14268/api/traces"),
 	}
 

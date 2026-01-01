@@ -35,3 +35,10 @@ go.work
 /bin/
 /dist/
 
+# Docker & LocalStack
+localstack-data/
+test-outputs/
+
+# Generated PDFs
+*.pdf
+

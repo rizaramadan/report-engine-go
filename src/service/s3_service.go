@@ -21,7 +21,7 @@ type S3Service struct {
 	tracer   trace.Tracer
 }
 
-func NewS3Service(region, bucket, accessKey, secretKey string, tracer trace.Tracer) (*S3Service, error) {
+func NewS3Service(region, bucket, accessKey, secretKey, endpoint string, tracer trace.Tracer) (*S3Service, error) {
 	// Create credentials provider
 	credProvider := credentials.NewStaticCredentialsProvider(accessKey, secretKey, "")
 
@@ -31,7 +31,17 @@ func NewS3Service(region, bucket, accessKey, secretKey string, tracer trace.Trac
 		Credentials: credProvider,
 	}
 
-	client := s3.NewFromConfig(cfg)
+	// If endpoint is provided (e.g., for LocalStack), use custom endpoint resolver
+	if endpoint != "" {
+		cfg.BaseEndpoint = aws.String(endpoint)
+	}
+
+	client := s3.NewFromConfig(cfg, func(o *s3.Options) {
+		// For LocalStack, we need to use path-style addressing
+		if endpoint != "" {
+			o.UsePathStyle = true
+		}
+	})
 	uploader := manager.NewUploader(client)
 
 	return &S3Service{
