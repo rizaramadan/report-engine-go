@@ -39,6 +39,4 @@ go.work
 localstack-data/
 test-outputs/
 
-# Generated PDFs
-*.pdf
 

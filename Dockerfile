@@ -16,7 +16,9 @@ RUN CGO_ENABLED=0 GOOS=linux go build -o /app/bin/server ./src/cmd/server/main.g
 # Runtime stage
 FROM alpine:latest
 
-RUN apk --no-cache add ca-certificates tzdata
+# Update package index first and retry on failure
+RUN apk update && apk --no-cache add ca-certificates tzdata || \
+    (sleep 5 && apk update && apk --no-cache add ca-certificates tzdata)
 
 WORKDIR /app
 
